@@ -1,0 +1,3 @@
+-- [已废弃] 此迁移已合并到 schema.sql 基础表定义中
+-- schema.sql 中 product_code 已使用非唯一 INDEX（非 UNIQUE），无需再执行此迁移
+-- 保留此文件仅为记录迁移历史

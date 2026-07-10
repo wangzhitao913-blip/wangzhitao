@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>若希服装管理系统</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-plus@2.9.1/dist/index.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 登录页：全屏无侧边栏 -->
+    <template v-if="isLoginPage">
+      <router-view></router-view>
+    </template>
+    <!-- 主界面：侧边栏 + 内容 -->
+    <template v-else>
+      <el-container style="height:100vh">
+        <el-aside width="220px" class="sidebar">
+          <div class="logo">🏭 仓库管理</div>
+          <el-menu :default-active="activeMenu" router background-color="#304156" text-color="#bfcbd9" active-text-color="#409eff">
+            <el-menu-item index="/dashboard"><el-icon><Monitor /></el-icon><span>首页仪表盘</span></el-menu-item>
+            <el-menu-item index="/products"><el-icon><Goods /></el-icon><span>商品管理</span></el-menu-item>
+            <el-menu-item index="/stock"><el-icon><Box /></el-icon><span>库存查询</span></el-menu-item>
+            <el-menu-item index="/logs"><el-icon><List /></el-icon><span>出入库记录</span></el-menu-item>
+            <el-menu-item index="/check"><el-icon><Document /></el-icon><span>盘点管理</span></el-menu-item>
+            <el-menu-item index="/alert"><el-icon><Warning /></el-icon><span>缺货预警</span></el-menu-item>
+            <el-menu-item index="/users" v-if="isAdmin"><el-icon><User /></el-icon><span>用户管理</span></el-menu-item>
+            <el-menu-item index="/audit" v-if="isAdmin"><el-icon><Document /></el-icon><span>操作日志</span></el-menu-item>
+          </el-menu>
+        </el-aside>
+        <el-container>
+          <el-header class="header">
+            <span class="header-title">{{ pageTitle }}</span>
+            <div style="display:flex;align-items:center;gap:16px">
+              <span class="header-time">{{ currentTime }}</span>
+              <template v-if="currentUser">
+                <el-tag :type="currentUser.role === 'admin' ? 'danger' : 'success'" size="small">
+                  {{ currentUser.role === 'admin' ? '管理员' : '操作员' }}
+                </el-tag>
+                <span style="color:#606266;font-size:14px">{{ currentUser.nickname || currentUser.username }}</span>
+                <el-button type="danger" text size="small" @click="onLogout">退出登录</el-button>
+              </template>
+            </div>
+          </el-header>
+          <el-main class="main-content">
+            <router-view></router-view>
+          </el-main>
+        </el-container>
+      </el-container>
+    </template>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-router@4.5.0/dist/vue-router.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/element-plus@2.9.1/dist/index.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@element-plus/icons-vue@2.3.1/dist/index.iife.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/element-plus@2.9.1/dist/locale/zh-cn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="api.js"></script>
+  <script src="pages/login.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/products.js"></script>
+  <script src="pages/stock.js"></script>
+  <script src="pages/logs.js"></script>
+  <script src="pages/check.js"></script>
+  <script src="pages/alert.js"></script>
+  <script src="pages/users.js"></script>
+  <script src="pages/audit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

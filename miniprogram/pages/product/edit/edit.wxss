@@ -1,0 +1,87 @@
+/* 商品编辑页 - 统一使用与新增页相同的设计系统 */
+.page-container { min-height: 100vh; background: var(--bg); padding-bottom: 160rpx; }
+.form-section { margin: var(--space-md); }
+.section-title { font-size: 30rpx; font-weight: 700; color: var(--text); margin-bottom: 20rpx; }
+.form-card {
+  background: var(--card-bg); border-radius: var(--radius-md);
+  padding: var(--space-md); margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+.form-item { margin-bottom: var(--space-md); }
+.form-label { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 8rpx; display: block; }
+.form-input {
+  width: 100%; padding: 16rpx 20rpx; background: var(--input-bg);
+  border: 2rpx solid var(--border); border-radius: var(--radius-sm);
+  font-size: var(--text-md); box-sizing: border-box;
+}
+.form-input:focus {
+  border-color: var(--primary); background: #FFF;
+  box-shadow: 0 0 0 4rpx rgba(26, 111, 245, 0.1);
+}
+.form-textarea {
+  width: 100%; padding: 16rpx 20rpx; background: var(--input-bg);
+  border: 2rpx solid var(--border); border-radius: var(--radius-sm);
+  font-size: var(--text-md); min-height: 120rpx; box-sizing: border-box;
+}
+.picker-wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx 20rpx; background: var(--input-bg);
+  border-radius: var(--radius-sm);
+}
+.picker-text { font-size: var(--text-md); color: var(--text); }
+.picker-placeholder { font-size: var(--text-md); color: var(--text-hint); }
+.picker-arrow { font-size: var(--text-sm); color: var(--text-hint); }
+
+/* 图片上传 */
+.image-upload { display: flex; align-items: center; gap: 20rpx; }
+.image-preview {
+  width: 160rpx; height: 160rpx; border-radius: var(--radius-md);
+  overflow: hidden; position: relative;
+}
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.image-placeholder {
+  width: 160rpx; height: 160rpx; border-radius: var(--radius-md);
+  background: var(--input-bg); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  border: 2rpx solid var(--border);
+}
+
+/* 颜色尺码选择 */
+.option-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.option-item {
+  padding: 12rpx 24rpx; border-radius: var(--radius-sm);
+  background: var(--input-bg); font-size: 26rpx; color: var(--text);
+  border: 2rpx solid transparent;
+}
+.option-item.selected {
+  background: var(--primary-light); color: var(--primary);
+  border-color: var(--primary); font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(26, 111, 245, 0.15);
+}
+.color-dot { display: inline-block; width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 8rpx; vertical-align: middle; }
+
+/* 自定义颜色输入 */
+.custom-color-row { display: flex; align-items: center; gap: 12rpx; margin-top: 16rpx; }
+.custom-color-row .form-input { flex: 1; }
+
+/* SKU 预览 */
+.sku-preview { margin-top: 16rpx; }
+.sku-tag {
+  display: inline-block; padding: 8rpx 16rpx; margin: 0 12rpx 12rpx 0;
+  background: var(--primary-light); color: var(--primary);
+  border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 500;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  padding: 20rpx var(--space-lg);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-bottom);
+  display: flex; gap: 20rpx;
+}
+.bottom-bar .btn-primary { flex: 1; }
+.bottom-bar .btn-danger { width: 200rpx; }

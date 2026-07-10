@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# WeChat dev tool local config
+project.private.config.json
+
+# Environment variants
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+
+# Swap files
+*.swp
+*.swo

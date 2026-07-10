@@ -1,0 +1,53 @@
+.page-container { min-height: 100vh; background: var(--bg); padding-bottom: 40rpx; }
+
+.alert-summary {
+  margin: var(--space-md); padding: 28rpx var(--space-lg);
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F0 100%);
+  border: 2rpx solid rgba(245,63,63,0.12);
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; box-shadow: var(--shadow-card);
+}
+.as-icon {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: var(--danger-light); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 36rpx; margin-right: 20rpx;
+}
+.as-count { font-size: 48rpx; font-weight: 700; color: var(--danger); }
+.as-text { font-size: 26rpx; color: var(--danger); margin-top: 2rpx; }
+
+.alert-list { padding: 0 var(--space-md); }
+.alert-card {
+  background: #FFF; border-radius: var(--radius-md);
+  padding: var(--space-md); margin-bottom: 16rpx;
+  border-left: 6rpx solid var(--danger);
+  box-shadow: var(--shadow-card);
+}
+.ac-top { display: flex; align-items: center; margin-bottom: 16rpx; }
+.ac-thumb {
+  width: 72rpx; height: 72rpx; border-radius: var(--radius-sm);
+  background: var(--input-bg); flex-shrink: 0;
+}
+.ac-thumb-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36rpx; background: var(--input-bg);
+  border-radius: var(--radius-sm);
+  width: 72rpx; height: 72rpx; flex-shrink: 0;
+}
+.ac-info { flex: 1; margin: 0 16rpx; overflow: hidden; }
+.ac-code { font-size: 28rpx; font-weight: 700; color: var(--primary); }
+.ac-name {
+  font-size: var(--text-sm); color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ac-spec { display: flex; align-items: center; flex-shrink: 0; }
+.ac-color { font-size: var(--text-sm); font-weight: 600; color: var(--text); }
+.ac-sep { color: var(--text-hint); margin: 0 4rpx; }
+.ac-size { font-size: var(--text-sm); color: var(--text); }
+.ac-bottom { display: flex; justify-content: space-between; align-items: center; }
+.ac-stock { display: flex; align-items: baseline; }
+.ac-stock-num { font-size: 44rpx; font-weight: 700; color: var(--danger); }
+.ac-stock-num.zero { font-size: 52rpx; }
+.ac-stock-label { font-size: 22rpx; color: var(--text-hint); margin-left: 4rpx; }
+
+.ac-action-btn { background: var(--warning); color: #FFF; }

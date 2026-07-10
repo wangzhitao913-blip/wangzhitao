@@ -1,0 +1,133 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.sidebar {
+  background: #304156;
+  overflow-y: auto;
+}
+.sidebar .logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: #263445;
+}
+.sidebar .el-menu {
+  border-right: none;
+}
+
+.header {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  z-index: 10;
+}
+.header-title { font-size: 18px; font-weight: 600; color: #303133; }
+.header-time { font-size: 14px; color: #909399; }
+
+.main-content {
+  background: #f0f2f5;
+  min-height: calc(100vh - 60px);
+  padding: 20px;
+}
+
+/* 通用卡片 */
+.page-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+/* 统计卡片 */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.stat-icon.blue { background: #ecf5ff; }
+.stat-icon.green { background: #f0f9eb; }
+.stat-icon.orange { background: #fdf6ec; }
+.stat-icon.red { background: #fef0f0; }
+.stat-info .stat-value { font-size: 28px; font-weight: 700; color: #303133; }
+.stat-info .stat-label { font-size: 13px; color: #909399; margin-top: 4px; }
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* SKU 矩阵 */
+.sku-matrix {
+  margin: 8px 0;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+.sku-matrix table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.sku-matrix th, .sku-matrix td {
+  padding: 8px 12px;
+  text-align: center;
+  border: 1px solid #ebeef5;
+}
+.sku-matrix th {
+  background: #f5f7fa;
+  font-weight: 600;
+  color: #606266;
+}
+.low-stock { color: #f56c6c; font-weight: 700; background: #fef0f0 !important; }
+
+/* 表格操作 */
+.el-table .cell { font-size: 13px; }
+
+/* 登录页 */
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.login-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.login-card h2 { margin-bottom: 8px; color: #303133; }
+.login-card p { color: #909399; margin-bottom: 24px; font-size: 14px; }

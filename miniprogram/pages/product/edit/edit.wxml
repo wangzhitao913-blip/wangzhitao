@@ -1,0 +1,77 @@
+<!-- 编辑商品页 -->
+<view class="page-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">编辑商品</view>
+  </view>
+
+  <view class="form-section">
+    <!-- 基本信息 -->
+    <view class="form-card">
+      <view class="section-title">基本信息</view>
+
+      <view class="form-item">
+        <text class="form-label">款号</text>
+        <input class="form-input" value="{{form.product_code}}" disabled style="color:#999"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">品名 *</text>
+        <input class="form-input" placeholder="请输入品名" value="{{form.name}}" bindinput="onFieldChange" data-field="name"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">分类 *</text>
+        <view class="picker-wrap" bindtap="onCategoryTap">
+          <text wx:if="{{categoryIndex >= 0}}" class="picker-text">{{categories[categoryIndex]}}</text>
+          <text wx:else class="picker-placeholder">请选择分类</text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">进价</text>
+        <input class="form-input" type="digit" placeholder="0.00" value="{{form.purchase_price}}" bindinput="onFieldChange" data-field="purchase_price"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">售价</text>
+        <input class="form-input" type="digit" placeholder="0.00" value="{{form.sale_price}}" bindinput="onFieldChange" data-field="sale_price"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">供应商</text>
+        <input class="form-input" placeholder="请输入供应商" value="{{form.supplier}}" bindinput="onFieldChange" data-field="supplier"/>
+      </view>
+    </view>
+
+    <!-- 商品图片 -->
+    <view class="form-card">
+      <view class="section-title">商品图片</view>
+      <view class="image-upload">
+        <view wx:if="{{form.imageUrl}}" class="image-preview" bindtap="chooseImage">
+          <image src="{{form.imageUrl}}" mode="aspectFill" style="width:160rpx;height:160rpx"/>
+        </view>
+        <view wx:else class="image-placeholder" bindtap="chooseImage">
+          <text class="icon">📷</text>
+          <text class="text">点击上传</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- SKU 信息（只读展示） -->
+    <view class="form-card" wx:if="{{skus.length > 0}}">
+      <view class="section-title">SKU 组合（只读）</view>
+      <view class="sku-preview">
+        <text class="sku-tag" wx:for="{{skus}}" wx:key="id">{{item.color}} / {{item.size}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-danger" bindtap="onDelete" loading="{{deleting}}">删除</button>
+    <button class="btn-primary" bindtap="onSubmit" loading="{{submitting}}">保存修改</button>
+  </view>
+</view>

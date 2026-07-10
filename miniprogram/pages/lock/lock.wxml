@@ -1,0 +1,2 @@
+<!-- 锁屏页已废弃，自动跳转到登录页 -->
+<view class="lock-page"></view>

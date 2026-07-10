@@ -1,0 +1,80 @@
+<!-- 库存查询页 -->
+<view class="page-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">库存查询</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input placeholder="搜索款号/品名" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="doSearch" confirm-type="search"/>
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+  </view>
+
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}">
+    <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this" style="margin:24rpx"></view>
+  </view>
+
+  <!-- 库存列表 -->
+  <view class="stock-list" wx:if="{{!loading}}">
+    <view class="stock-card {{item._hasLowStock ? 'card-warning' : ''}}" wx:for="{{list}}" wx:key="id">
+      <!-- 卡片头部（点击展开/收起） -->
+      <view class="card-main" bindtap="toggleExpand" data-index="{{index}}">
+        <view class="card-thumb card-thumb-placeholder" wx:if="{{!item.image}}">👕</view>
+        <image wx:if="{{item.image}}" class="card-thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="card-center">
+          <view class="card-code">{{item.product_code}}</view>
+          <view class="card-name">{{item.name}}</view>
+          <view class="card-position" wx:if="{{item.position}}">
+            <text class="pos-icon">📍</text>
+            <text>{{item.position}}</text>
+          </view>
+        </view>
+        <view class="card-right">
+          <text class="card-total">{{item.total_stock}}</text>
+          <text class="card-total-label">总库存</text>
+          <view class="card-arrow {{item._expanded ? 'expanded' : ''}}">▼</view>
+        </view>
+        <!-- 缺货红点 -->
+        <view class="low-dot" wx:if="{{item._hasLowStock}}"></view>
+      </view>
+
+      <!-- 展开的SKU明细矩阵 -->
+      <view class="sku-matrix" wx:if="{{item._expanded}}">
+        <!-- 表头：尺码行 -->
+        <view class="matrix-row matrix-header">
+          <view class="matrix-cell matrix-color-hd">颜色</view>
+          <view class="matrix-cell" wx:for="{{item._matrixSizes}}" wx:key="*this">{{item}}</view>
+        </view>
+        <!-- 数据行：按颜色 -->
+        <view class="matrix-row" wx:for="{{item._matrixRows}}" wx:key="color" wx:for-item="row">
+          <view class="matrix-cell matrix-color-label">{{row.color}}</view>
+          <view class="matrix-cell {{cell.qty < 5 && cell.qty >= 0 ? 'cell-low' : ''}}" wx:for="{{row.cells}}" wx:key="size" wx:for-item="cell">
+            <text class="{{cell.qty < 5 && cell.qty >= 0 ? 'text-low' : ''}}">{{cell.qty >= 0 ? cell.qty : '-'}}</text>
+          </view>
+        </view>
+        <!-- 编辑入口 -->
+        <view class="matrix-actions">
+          <button class="btn-outline btn-sm" bindtap="goEditProduct" data-id="{{item.id}}">编辑商品</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{list.length === 0 && searched}}" class="empty-state">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">{{keyword ? '未找到匹配商品' : '暂无库存记录'}}</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="loading-more">
+      <text>加载中...</text>
+    </view>
+    <view wx:if="{{!hasMore && list.length > 0}}" class="loading-more">
+      <text>已加载全部</text>
+    </view>
+  </view>
+</view>

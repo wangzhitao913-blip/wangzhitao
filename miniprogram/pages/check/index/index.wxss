@@ -1,0 +1,41 @@
+.page-container { min-height: 100vh; background: var(--bg); padding-bottom: 20rpx; }
+.nav-action {
+  color: var(--primary); font-size: var(--text-md); font-weight: 600;
+  padding: 8rpx 16rpx; border-radius: var(--radius-sm);
+  background: var(--primary-light);
+}
+
+.tab-bar { display: flex; background: #FFF; margin-bottom: 16rpx; }
+.tab-item { flex: 1; text-align: center; padding: 28rpx 0; font-size: var(--text-md); color: var(--text-secondary); position: relative; }
+.tab-item.active { color: var(--primary); font-weight: 700; }
+.tab-line { position: absolute; bottom: 4rpx; left: 50%; transform: translateX(-50%); width: 48rpx; height: 6rpx; background: var(--primary); border-radius: 3rpx; }
+
+.task-list { padding: 0 var(--space-md); }
+.task-card {
+  background: #FFF; border-radius: var(--radius-md);
+  padding: var(--space-md); margin-bottom: 16rpx;
+  box-shadow: var(--shadow-card);
+}
+.task-card:active { transform: scale(0.98); }
+.tc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10rpx; }
+.tc-no { font-size: 28rpx; font-weight: 700; color: var(--primary); }
+.tc-meta { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--text-hint); margin-bottom: 16rpx; }
+
+.tc-progress { display: flex; align-items: center; }
+.progress-bar { flex: 1; height: 10rpx; background: var(--border); border-radius: 5rpx; overflow: hidden; margin-right: 16rpx; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 5rpx; transition: width 0.3s; }
+.progress-text { font-size: 22rpx; color: var(--text-hint); white-space: nowrap; }
+
+.tc-diff { font-size: var(--text-sm); padding-top: 12rpx; border-top: 1rpx solid var(--border); }
+.diff-label { color: var(--text-hint); }
+.diff-plus { color: var(--success); font-weight: 700; font-size: 28rpx; }
+.diff-sep { color: var(--text-hint); margin: 0 6rpx; }
+.diff-minus { color: var(--danger); font-weight: 700; font-size: 28rpx; }
+.tc-ok { padding-top: 12rpx; border-top: 1rpx solid var(--border); }
+.ok-text { font-size: var(--text-sm); color: var(--success); font-weight: 600; }
+.done-card { border-left: 6rpx solid var(--success); }
+
+.form-item { margin-bottom: 20rpx; }
+.form-label { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 8rpx; }
+.form-picker { height: 80rpx; line-height: 80rpx; background: var(--input-bg); border: 2rpx solid var(--border); border-radius: var(--radius-sm); padding: 0 var(--space-md); font-size: var(--text-md); }
+.mb20 { margin-bottom: 20rpx; }

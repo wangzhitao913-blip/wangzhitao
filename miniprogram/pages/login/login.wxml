@@ -1,0 +1,53 @@
+<!-- 登录页 -->
+<view class="login-page">
+  <view class="login-bg">
+    <view class="login-greeting">
+      <text class="greeting-title">欢迎使用</text>
+      <text class="greeting-sub">若希服装管理系统</text>
+    </view>
+
+    <view class="login-card">
+      <view class="lc-icon-wrap">
+        <view class="lc-icon">👤</view>
+      </view>
+      <view class="lc-title">用户登录</view>
+      <view class="lc-sub">请输入账号和密码</view>
+
+      <view class="login-form">
+        <view class="form-row">
+          <input class="login-input" placeholder="用户名" value="{{username}}"
+            bindinput="onUsernameInput" maxlength="50" />
+        </view>
+        <view class="form-row">
+          <input class="login-input" placeholder="密码" password="true" value="{{password}}"
+            bindinput="onPasswordInput" maxlength="50" bindconfirm="onLogin" />
+        </view>
+      </view>
+
+      <view class="lc-error" wx:if="{{errorMsg}}">
+        <text class="err-icon">⚠️</text>
+        <text>{{errorMsg}}</text>
+      </view>
+      <view class="lc-error-placeholder" wx:if="{{!errorMsg}}"></view>
+
+      <button class="login-btn" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">
+        登 录
+      </button>
+
+      <view class="login-divider">
+        <view class="divider-line"></view>
+        <text class="divider-text">其他登录方式</text>
+        <view class="divider-line"></view>
+      </view>
+
+      <button class="wx-login-btn" bindtap="onWxLogin" loading="{{wxLoading}}" disabled="{{wxLoading}}">
+        微信一键登录
+      </button>
+
+      <view class="login-register">
+        <text class="register-text">还没有账号？</text>
+        <text class="register-link" bindtap="goRegister">立即注册</text>
+      </view>
+    </view>
+  </view>
+</view>

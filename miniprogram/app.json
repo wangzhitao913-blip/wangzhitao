@@ -1,0 +1,43 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/profile/profile",
+        "pages/login/login",
+        "pages/register/register",
+        "pages/lock/lock",
+        "pages/product/add/add",
+        "pages/product/edit/edit",
+        "pages/stock/in/in",
+        "pages/stock/out/out",
+        "pages/stock/query/query",
+        "pages/check/index/index",
+        "pages/check/detail/detail",
+        "pages/alert/index/index"
+    ],
+    "window": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#F5F6FA",
+        "backgroundColorTop": "#1A6FF5",
+        "backgroundColorBottom": "#F5F6FA"
+    },
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#1A6FF5",
+        "backgroundColor": "#FFFFFF",
+        "borderStyle": "black",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "首页",
+                "iconPath": "images/tab-home.png",
+                "selectedIconPath": "images/tab-home-active.png"
+            },
+            {
+                "pagePath": "pages/profile/profile",
+                "text": "我的",
+                "iconPath": "images/tab-user.png",
+                "selectedIconPath": "images/tab-user-active.png"
+            }
+        ]
+    }
+}

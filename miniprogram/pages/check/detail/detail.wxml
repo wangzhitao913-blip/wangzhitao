@@ -1,0 +1,94 @@
+<!-- 盘点操作页 -->
+<view class="page-container">
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">盘点详情</view>
+  </view>
+
+  <!-- 任务信息 -->
+  <view class="task-info-card" wx:if="{{task}}">
+    <view class="ti-row">
+      <text class="ti-no">{{task.task_no}}</text>
+      <view class="tag {{task.status === '已完成' ? 'tag-green' : 'tag-orange'}}">{{task.status}}</view>
+    </view>
+    <view class="ti-meta">
+      <text>{{task.scope}} · {{task.total_items}}项</text>
+      <text class="ti-time">{{task.created_at}}</text>
+    </view>
+  </view>
+
+  <!-- 盈亏汇总（已完成时显示） -->
+  <view class="diff-summary" wx:if="{{task && task.status === '已完成' && showDiffSummary}}">
+    <view class="ds-row">
+      <view class="ds-item ds-gain">
+        <view class="ds-num">+{{gainCount}}</view>
+        <view class="ds-label">盘盈</view>
+      </view>
+      <view class="ds-item ds-loss">
+        <view class="ds-num">-{{lossCount}}</view>
+        <view class="ds-label">盘亏</view>
+      </view>
+      <view class="ds-item ds-same">
+        <view class="ds-num">{{sameCount}}</view>
+        <view class="ds-label">相符</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 盘点表格 -->
+  <view class="check-table" wx:if="{{items.length > 0}}">
+    <view class="ct-row ct-header">
+      <text class="ct-cell ct-spec">规格</text>
+      <text class="ct-cell ct-book">账面</text>
+      <text class="ct-cell ct-actual">实盘</text>
+      <text class="ct-cell ct-diff">盈亏</text>
+    </view>
+
+    <view class="ct-row {{item._isDiff ? 'row-diff' : ''}}" wx:for="{{items}}" wx:key="id">
+      <text class="ct-cell ct-spec">
+        <text class="c-color">{{item.color}}</text>
+        <text class="c-sep">-</text>
+        <text class="c-size">{{item.size}}</text>
+      </text>
+      <text class="ct-cell ct-book">{{item.book_quantity}}</text>
+      <view class="ct-cell ct-actual">
+        <input wx:if="{{task.status === '进行中'}}" class="act-input {{item._actualVal !== '' && item._actualVal != item.book_quantity ? 'act-changed' : ''}}" type="digit" placeholder="{{item.book_quantity}}" value="{{item._actualVal}}" bindinput="onActualInput" data-index="{{index}}" />
+        <text wx:else class="act-text {{item.diff_quantity !== 0 ? (item.diff_quantity > 0 ? 'act-plus' : 'act-minus') : ''}}">
+          {{item.actual_quantity}}
+        </text>
+      </view>
+      <text class="ct-cell ct-diff" wx:if="{{task.status === '已完成'}}">
+        <text class="{{item.diff_quantity > 0 ? 'diff-plus' : item.diff_quantity < 0 ? 'diff-minus' : ''}}">
+          {{item.diff_quantity > 0 ? '+' + item.diff_quantity : item.diff_quantity !== 0 ? item.diff_quantity : '-'}}
+        </text>
+      </text>
+      <text class="ct-cell ct-diff" wx:else>
+        <text class="{{item._diffText > 0 ? 'diff-plus' : item._diffText < 0 ? 'diff-minus' : ''}}">
+          {{item._diffText === 0 ? '' : (item._diffText > 0 ? '+' + item._diffText : item._diffText)}}
+        </text>
+      </text>
+    </view>
+  </view>
+
+  <!-- 操作按钮（进行中） -->
+  <view class="bottom-fixed bottom-safe" wx:if="{{task && task.status === '进行中'}}">
+    <view style="display:flex;gap:20rpx">
+      <button class="btn-outline" style="flex:1" bindtap="saveDraft">保存草稿</button>
+      <button class="btn-primary" style="flex:2" bindtap="confirmSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : '提交盘点'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 二次确认 -->
+  <view class="modal-mask" wx:if="{{showConfirmModal}}" bindtap="hideConfirmModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">确认提交</view>
+      <view class="modal-content">提交后将无法修改，确认提交盘点结果？</view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="hideConfirmModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="submitCheck">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

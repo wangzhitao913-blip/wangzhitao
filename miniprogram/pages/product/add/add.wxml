@@ -1,0 +1,131 @@
+<!-- 新增商品页 -->
+<view class="page-container">
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">新增商品</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card">
+    <view class="form-sec-title">📦 基本信息</view>
+
+    <view class="form-row mb20">
+      <view class="form-item" style="flex:3">
+        <view class="form-label">款号</view>
+        <input class="form-input" placeholder="留空自动生成" value="{{form.product_code}}" bindinput="onFieldChange" data-field="product_code" />
+      </view>
+      <button class="btn-outline btn-sm" style="flex:1;margin-left:16rpx" bindtap="autoGenCode">自动生成</button>
+    </view>
+
+    <view class="form-item mb20">
+      <view class="form-label">品名 <text class="req">*</text></view>
+      <input class="form-input" placeholder="如: 夏季纯棉T恤" value="{{form.name}}" bindinput="onFieldChange" data-field="name" />
+    </view>
+
+    <view class="form-item mb20">
+      <view class="form-label">分类 <text class="req">*</text></view>
+      <picker mode="selector" range="{{categories}}" bindchange="onCategoryChange" value="{{categoryIndex}}">
+        <view class="form-picker {{form.category ? '' : 'ph'}}">{{form.category || '请选择分类'}}</view>
+      </picker>
+    </view>
+
+    <!-- 商品图片上传 -->
+    <view class="form-item mb20">
+      <view class="form-label">商品图片</view>
+      <view class="img-upload-row">
+        <image class="img-preview" wx:if="{{form.imageUrl}}" src="{{form.imageUrl}}" mode="aspectFill" bindtap="chooseImage" />
+        <view class="img-upload-box" wx:if="{{!form.imageUrl}}" bindtap="chooseImage">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格信息 -->
+  <view class="card">
+    <view class="form-sec-title">💰 价格信息</view>
+    <view class="form-row mb20">
+      <view class="form-item half">
+        <view class="form-label">进价 (元)</view>
+        <input class="form-input" type="digit" placeholder="0.00" value="{{form.purchase_price}}" bindinput="onFieldChange" data-field="purchase_price" />
+      </view>
+      <view class="form-item half">
+        <view class="form-label">售价 (元)</view>
+        <input class="form-input" type="digit" placeholder="0.00" value="{{form.sale_price}}" bindinput="onFieldChange" data-field="sale_price" />
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label">供应商</view>
+      <input class="form-input" placeholder="如: 广州XX制衣厂" value="{{form.supplier}}" bindinput="onFieldChange" data-field="supplier" />
+    </view>
+  </view>
+
+  <!-- 规格配置 -->
+  <view class="card">
+    <view class="form-sec-title">🎨 规格配置 <text class="hint">(至少选1组)</text></view>
+
+    <view class="spec-block mb20">
+      <view class="spec-title">颜色选择</view>
+      <view class="spec-tags">
+        <view class="spec-tag {{item.selected ? 'active' : ''}}" wx:for="{{colorOptions}}" wx:key="value" bindtap="toggleColor" data-index="{{index}}">
+          <view class="tag-dot" style="background: {{item.hex}}"></view>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+      <view class="custom-add-row">
+        <input class="custom-input" placeholder="自定义颜色" value="{{customColor}}" bindinput="onCustomColor" bindconfirm="addCustomColor" />
+        <button class="btn-outline btn-sm" bindtap="addCustomColor">+ 添加</button>
+      </view>
+    </view>
+
+    <view class="spec-block mb20">
+      <view class="spec-title">尺码选择</view>
+      <view class="spec-tags">
+        <view class="spec-tag {{item.selected ? 'active' : ''}}" wx:for="{{sizeOptions}}" wx:key="value" bindtap="toggleSize" data-index="{{index}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- SKU 预览 -->
+    <view class="sku-preview" wx:if="{{skuPreview.length > 0}}">
+      <view class="preview-header">将生成 <text class="preview-count">{{skuPreview.length}}</text> 个SKU：</view>
+      <view class="preview-grid">
+        <view class="preview-tag" wx:for="{{skuPreview}}" wx:key="key">
+          <text class="pt-color">{{item.color}}</text>
+          <text class="pt-sep">-</text>
+          <text class="pt-size">{{item.size}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{skuPreview.length === 0}}" class="no-sku-hint">请在上方选择颜色和尺码</view>
+  </view>
+
+  <view class="bottom-fixed bottom-safe">
+    <button class="btn-primary" style="width:100%" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '保存中...' : '保存商品'}}
+    </button>
+  </view>
+
+  <!-- 初始入库弹窗 -->
+  <view class="modal-mask" wx:if="{{showStockInModal}}" catchtap="skipStockIn">
+    <view class="modal-box" catchtap="noop" style="max-height:60vh;overflow-y:auto">
+      <view class="modal-title">设置初始库存</view>
+      <view class="modal-content">
+        <view style="font-size:24rpx;color:var(--text-hint);margin-bottom:16rpx">商品已创建成功，可直接设置初始库存</view>
+        <view class="stockin-item" wx:for="{{stockInItems}}" wx:key="key">
+          <text class="si-spec">{{item.color}} - {{item.size}}</text>
+          <input class="si-input" type="number" value="{{item._qty || ''}}" data-index="{{index}}" bindinput="onStockInQtyInput" placeholder="0" />
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="skipStockIn">跳过</button>
+        <button class="modal-btn-confirm" bindtap="onSubmitStockIn" disabled="{{stockInSubmitting}}">
+          {{stockInSubmitting ? '提交中...' : '确认入库'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

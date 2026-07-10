@@ -1,0 +1,47 @@
+<!-- 注册页 -->
+<view class="login-page">
+  <view class="login-bg">
+    <view class="login-greeting">
+      <text class="greeting-title">创建账号</text>
+      <text class="greeting-sub">注册新用户</text>
+    </view>
+
+    <view class="login-card">
+      <view class="lc-icon-wrap">
+        <view class="lc-icon">📝</view>
+      </view>
+      <view class="lc-title">用户注册</view>
+      <view class="lc-sub">请填写注册信息</view>
+
+      <view class="login-form">
+        <view class="form-row">
+          <input class="login-input" placeholder="用户名（3-50位字母数字下划线）" value="{{username}}"
+            bindinput="onUsernameInput" maxlength="50" />
+        </view>
+        <view class="form-row">
+          <input class="login-input" placeholder="密码（不少于6位）" password="true" value="{{password}}"
+            bindinput="onPasswordInput" maxlength="50" />
+        </view>
+        <view class="form-row">
+          <input class="login-input" placeholder="确认密码" password="true" value="{{confirmPassword}}"
+            bindinput="onConfirmInput" maxlength="50" bindconfirm="onRegister" />
+        </view>
+      </view>
+
+      <view class="lc-error" wx:if="{{errorMsg}}">
+        <text class="err-icon">⚠️</text>
+        <text>{{errorMsg}}</text>
+      </view>
+      <view class="lc-error-placeholder" wx:if="{{!errorMsg}}"></view>
+
+      <button class="login-btn" bindtap="onRegister" loading="{{loading}}" disabled="{{loading}}">
+        注 册
+      </button>
+
+      <view class="login-register">
+        <text class="register-text">已有账号？</text>
+        <text class="register-link" bindtap="goLogin">返回登录</text>
+      </view>
+    </view>
+  </view>
+</view>

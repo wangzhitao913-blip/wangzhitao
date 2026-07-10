@@ -1,0 +1,2 @@
+/* 锁屏页已废弃，仅保留最小样式 */
+.lock-page { min-height: 100vh; }

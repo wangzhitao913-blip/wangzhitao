@@ -1,0 +1,131 @@
+<!-- 销售出库页 -->
+<view class="page-container">
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">销售出库</view>
+  </view>
+
+  <!-- 步骤条 -->
+  <view class="steps-bar">
+    <view class="step {{step >= 1 ? 'active' : ''}}">
+      <view class="step-num {{step >= 1 ? 'done' : ''}}">{{step > 1 ? '✓' : '1'}}</view>
+      <text class="step-label">选择商品</text>
+      <view class="step-line {{step >= 2 ? 'done' : ''}}"></view>
+    </view>
+    <view class="step {{step >= 2 ? 'active' : ''}}">
+      <view class="step-num {{step >= 2 ? 'done' : ''}}">2</view>
+      <text class="step-label">填写数量</text>
+    </view>
+  </view>
+
+  <!-- 步骤一 -->
+  <view wx:if="{{step === 1}}">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索款号或品名" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="doSearch" confirm-type="search"/>
+      <text class="search-btn" bindtap="doSearch">搜索</text>
+    </view>
+
+    <view class="recent-section" wx:if="{{recentProducts.length > 0 && !searched}}">
+      <view class="recent-title">🕐 最近使用</view>
+      <view class="recent-tags">
+        <view class="recent-tag" wx:for="{{recentProducts}}" wx:key="id" bindtap="quickSelect" data-id="{{item.id}}" data-code="{{item.product_code}}" data-name="{{item.name}}">
+          <text class="rt-code">{{item.product_code}}</text>
+          <text class="rt-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="product-list" wx:if="{{products.length > 0}}">
+      <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="selectProduct" data-id="{{item.id}}" data-code="{{item.product_code}}" data-name="{{item.name}}">
+        <view class="pi-info" style="flex:1">
+          <view class="pi-code">{{item.product_code}}</view>
+          <view class="pi-name">{{item.name}}</view>
+        </view>
+        <view class="pi-cat tag tag-blue">{{item.category}}</view>
+        <text class="pi-arrow">›</text>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{loading}}" style="padding:24rpx">
+      <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <view wx:if="{{products.length === 0 && searched && !loading}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">未找到匹配商品</text>
+    </view>
+  </view>
+
+  <!-- 步骤二 -->
+  <view wx:if="{{step === 2}}">
+    <view class="selected-bar">
+      <view class="sb-info">
+        <text class="sb-code">{{selectedProduct.code}}</text>
+        <text class="sb-name">{{selectedProduct.name}}</text>
+      </view>
+      <view class="sb-change" bindtap="backToStep1">更换</view>
+    </view>
+
+    <view class="op-table" wx:if="{{skuList.length > 0}}">
+      <view class="op-row op-header">
+        <view class="op-cell op-spec-hd">颜色/尺码</view>
+        <view class="op-cell op-qty-hd">出库数量</view>
+        <view class="op-cell op-cur-hd">当前库存</view>
+      </view>
+      <view class="op-row {{item._overStock ? 'row-err' : ''}}" wx:for="{{skuList}}" wx:key="id">
+        <view class="op-cell op-spec">
+          <text class="spec-c">{{item.color}}</text>
+          <text class="spec-d">-</text>
+          <text class="spec-s {{item.stock_quantity < 5 ? 'low-warn' : ''}}">{{item.size}}</text>
+        </view>
+        <view class="op-cell op-qty">
+          <input class="qty-input {{item._overStock ? 'input-err' : ''}}" type="digit" placeholder="0" value="{{item._qty}}" bindinput="onQtyInput" data-index="{{index}}" />
+          <view class="over-msg" wx:if="{{item._overStock}}">库存不足</view>
+        </view>
+        <view class="op-cell op-cur {{item.stock_quantity < 5 ? 'low-warn' : ''}}">{{item.stock_quantity}}</view>
+      </view>
+    </view>
+
+    <view class="quick-row">
+      <button class="btn-sm btn-outline" style="margin-right:20rpx" bindtap="clearAll">全部清零</button>
+      <button class="btn-sm btn-outline" bindtap="showQuickFill">快速填写</button>
+    </view>
+
+    <view class="remark-box">
+      <input placeholder="备注 (选填)" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+
+    <view class="bottom-fixed bottom-safe">
+      <button class="btn-danger" style="width:100%" bindtap="confirmSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : '确认出库'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 二次确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showConfirmModal}}" bindtap="hideConfirmModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">确认出库</view>
+      <view class="modal-content">共 {{confirmItems.length}} 个规格，确认提交出库？</view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="hideConfirmModal">取消</button>
+        <button class="modal-btn-danger" bindtap="submitOut">确认出库</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速填写弹窗 -->
+  <view class="modal-mask" wx:if="{{showQuickFillModal}}" bindtap="hideQuickFill">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">快速填写</view>
+      <view class="modal-content">
+        <input class="form-input" type="digit" placeholder="输入数量，填入所有空白格" value="{{quickFillValue}}" bindinput="onQuickFillInput" focus="{{true}}"/>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="hideQuickFill">取消</button>
+        <button class="modal-btn-confirm" bindtap="applyQuickFill">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

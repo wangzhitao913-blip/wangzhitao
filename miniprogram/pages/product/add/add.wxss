@@ -1,0 +1,89 @@
+.page-container { min-height: 100vh; background: var(--bg); padding-bottom: 140rpx; }
+.form-sec-title { font-size: 30rpx; font-weight: 700; color: var(--text); margin-bottom: var(--space-md); }
+.req { color: var(--danger); }
+.hint { font-size: 22rpx; color: var(--text-hint); font-weight: 400; }
+.mb20 { margin-bottom: 20rpx; }
+.form-row { display: flex; align-items: flex-start; }
+.form-item { margin-bottom: 20rpx; }
+.form-item.half { flex: 1; }
+.form-item.half:first-child { margin-right: 20rpx; }
+.form-label { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 8rpx; }
+.form-picker { height: 80rpx; line-height: 80rpx; background: var(--input-bg); border: 2rpx solid var(--border); border-radius: var(--radius-sm); padding: 0 var(--space-md); font-size: var(--text-md); }
+.form-picker.ph { color: var(--text-hint); }
+
+.img-upload-row { display: flex; gap: 20rpx; }
+.img-preview {
+  width: 160rpx; height: 160rpx; border-radius: var(--radius-md);
+  background: var(--input-bg); object-fit: cover;
+}
+.img-upload-box {
+  width: 160rpx; height: 160rpx; border: 2rpx solid var(--border);
+  border-radius: var(--radius-md); display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  background: var(--input-bg);
+}
+.img-upload-box:active { background: var(--primary-light); border-color: var(--primary); }
+.upload-icon {
+  width: 52rpx; height: 52rpx;
+  border: 4rpx solid var(--text-hint); border-radius: 6rpx; position: relative;
+}
+.upload-icon::after {
+  content: '+'; position: absolute; top: -8rpx; right: -8rpx;
+  width: 28rpx; height: 28rpx; background: var(--primary);
+  color: #FFF; font-size: 20rpx; line-height: 28rpx; text-align: center;
+  border-radius: 50%; font-weight: 700;
+}
+.upload-text { font-size: 22rpx; color: var(--text-hint); margin-top: 6rpx; }
+
+.spec-title { font-size: 26rpx; font-weight: 600; color: var(--text); margin-bottom: 14rpx; }
+.spec-tags { display: flex; flex-wrap: wrap; }
+.spec-tag {
+  display: flex; align-items: center;
+  padding: 12rpx 28rpx;
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--border);
+  background: #FFF; font-size: 26rpx; color: var(--text-secondary);
+  margin-right: 16rpx; margin-bottom: 14rpx;
+}
+.spec-tag.active {
+  background: var(--primary); color: #FFF; border-color: var(--primary);
+  box-shadow: 0 4rpx 12rpx rgba(26, 111, 245, 0.25);
+}
+.tag-dot {
+  width: 24rpx; height: 24rpx; border-radius: 50%;
+  margin-right: 10rpx; border: 1rpx solid rgba(0,0,0,0.1);
+}
+.spec-tag.active .tag-dot { border-color: rgba(255,255,255,0.4); }
+.custom-add-row { display: flex; margin-top: 8rpx; }
+.custom-input {
+  flex: 1; height: 64rpx; background: var(--input-bg);
+  border: 2rpx solid var(--border); border-radius: var(--radius-sm);
+  padding: 0 16rpx; font-size: 26rpx; margin-right: 16rpx;
+}
+
+.sku-preview { border-top: 1rpx solid var(--border); padding-top: 20rpx; margin-top: 8rpx; }
+.preview-header { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 14rpx; }
+.preview-count { color: var(--primary); font-weight: 700; font-size: 30rpx; }
+.preview-grid { display: flex; flex-wrap: wrap; }
+.preview-tag {
+  background: var(--primary-light); border-radius: var(--radius-sm);
+  padding: 8rpx 20rpx; margin-right: 12rpx; margin-bottom: 10rpx;
+  font-size: var(--text-sm);
+}
+.pt-color { color: var(--primary); font-weight: 600; }
+.pt-sep { color: var(--text-hint); margin: 0 4rpx; }
+.pt-size { color: var(--text); }
+.no-sku-hint { text-align: center; color: var(--text-hint); font-size: 26rpx; padding: 40rpx 0; }
+
+/* 初始入库弹窗 */
+.stockin-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx 0; border-bottom: 1rpx solid var(--border);
+}
+.stockin-item:last-child { border-bottom: none; }
+.si-spec { font-size: 26rpx; color: var(--text); font-weight: 500; }
+.si-input {
+  width: 160rpx; height: 64rpx; text-align: center;
+  background: var(--input-bg); border: 2rpx solid var(--border);
+  border-radius: var(--radius-sm); font-size: 28rpx; font-weight: 600;
+}

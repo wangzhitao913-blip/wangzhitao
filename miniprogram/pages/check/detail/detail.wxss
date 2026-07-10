@@ -1,0 +1,58 @@
+.page-container { min-height: 100vh; background: var(--bg); padding-bottom: 140rpx; }
+
+.task-info-card {
+  margin: var(--space-md); padding: var(--space-md);
+  background: #FFF; border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.ti-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10rpx; }
+.ti-no { font-size: 30rpx; font-weight: 700; color: var(--primary); }
+.ti-meta { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--text-hint); }
+
+.diff-summary {
+  margin: 0 var(--space-md) 16rpx; background: #FFF;
+  border-radius: var(--radius-md); padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+.ds-row { display: flex; }
+.ds-item { flex: 1; text-align: center; }
+.ds-num { font-size: 44rpx; font-weight: 700; }
+.ds-gain .ds-num { color: var(--success); }
+.ds-loss .ds-num { color: var(--danger); }
+.ds-same .ds-num { color: var(--text-hint); }
+.ds-label { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; }
+
+.check-table {
+  margin: var(--space-md); background: #FFF;
+  border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.ct-row { display: flex; align-items: center; border-bottom: 1rpx solid var(--border); }
+.ct-row:last-child { border-bottom: none; }
+.ct-row.row-diff { background: var(--warning-light); }
+.ct-header { background: var(--input-bg); }
+.ct-cell { padding: 18rpx 16rpx; font-size: 26rpx; }
+.ct-header .ct-cell { font-weight: 700; color: var(--text-secondary); font-size: var(--text-sm); }
+.ct-spec { flex: 2; display: flex; align-items: center; }
+.c-color { color: var(--primary); font-weight: 600; }
+.c-sep { color: var(--text-hint); margin: 0 4rpx; }
+.c-size { color: var(--text); }
+.ct-book { flex: 1; text-align: center; color: var(--text-hint); }
+.ct-actual { flex: 1.2; text-align: center; }
+.ct-diff { flex: 1; text-align: center; }
+.act-input {
+  width: 100%; height: 60rpx; line-height: 60rpx; text-align: center;
+  font-size: 28rpx; font-weight: 600; background: var(--input-bg);
+  border: 2rpx solid var(--border); border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+.act-input:focus {
+  border-color: var(--primary); background: #FFF;
+  box-shadow: 0 0 0 4rpx rgba(26, 111, 245, 0.1);
+}
+.act-input.act-changed { border-color: var(--warning); background: var(--warning-light); }
+.act-text { font-size: 28rpx; font-weight: 700; color: var(--text); }
+.act-plus { color: var(--success) !important; }
+.act-minus { color: var(--danger) !important; }
+.diff-plus { color: var(--success); font-weight: 700; font-size: 28rpx; }
+.diff-minus { color: var(--danger); font-weight: 700; font-size: 28rpx; }

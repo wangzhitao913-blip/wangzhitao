@@ -1,0 +1,178 @@
+<!-- 个人中心 -->
+<view class="profile-page" wx:if="{{userInfo}}">
+  <!-- 蓝色头部区域 -->
+  <view class="profile-header">
+    <view class="header-content">
+      <view class="avatar-section" bindtap="onChangeAvatar">
+        <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar-img" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-emoji">👤</text>
+        </view>
+      </view>
+      <view class="header-info">
+        <text class="header-nickname">{{userInfo.nickname || userInfo.username}}</text>
+        <view class="header-phone-row" bindtap="onEditProfile">
+          <text class="header-phone">{{userInfo.phone || '点击设置手机号'}}</text>
+          <text class="header-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-section">
+    <!-- 个人信息 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onEditProfile">
+        <view class="menu-icon">👤</view>
+        <text class="menu-label">个人信息</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onShowPasswordModal">
+        <view class="menu-icon">🔒</view>
+        <text class="menu-label">账户与安全</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider" wx:if="{{isWxUser && !hasPassword}}"></view>
+      <view class="menu-item" wx:if="{{isWxUser && !hasPassword}}" bindtap="onShowSetPwdModal" style="background:#FFF8E1">
+        <view class="menu-icon">🔑</view>
+        <text class="menu-label">设置登录密码</text>
+        <text class="menu-tip">设置后可用账号密码登录管理后台</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 仓库管理 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/stock/query/query">
+        <view class="menu-icon">📊</view>
+        <text class="menu-label">库存查询</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/stock/in/in">
+        <view class="menu-icon">📥</view>
+        <text class="menu-label">采购入库</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/stock/out/out">
+        <view class="menu-icon">📤</view>
+        <text class="menu-label">销售出库</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/check/index/index">
+        <view class="menu-icon">📋</view>
+        <text class="menu-label">盘点任务</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/alert/index/index">
+        <view class="menu-icon">⚠️</view>
+        <text class="menu-label">缺货预警</text>
+        <view class="menu-badge" wx:if="{{lowStockCount > 0}}">{{lowStockCount > 99 ? '99+' : lowStockCount}}</view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onShowAbout">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-label">关于系统</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <view class="logout-btn" bindtap="onLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <!-- 个人信息编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="onCloseEditModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">编辑个人信息</view>
+      <view class="modal-content">
+        <view class="edit-row">
+          <text class="edit-label">昵称</text>
+          <input class="edit-input" value="{{editForm.nickname}}" bindinput="onEditNickname" placeholder="请输入昵称" maxlength="50" />
+        </view>
+        <view class="edit-row">
+          <text class="edit-label">手机号</text>
+          <input class="edit-input" value="{{editForm.phone}}" bindinput="onEditPhone" placeholder="请输入手机号" maxlength="20" type="number" />
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="onCloseEditModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="onSaveProfile">
+          {{saving ? '保存中...' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showPasswordModal}}" bindtap="onClosePasswordModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">修改密码</view>
+      <view class="modal-content">
+        <view class="edit-row">
+          <text class="edit-label">原密码</text>
+          <input class="edit-input" password="true" value="{{passwordForm.oldPassword}}"
+            bindinput="onOldPwdInput" placeholder="请输入原密码" />
+        </view>
+        <view class="edit-row">
+          <text class="edit-label">新密码</text>
+          <input class="edit-input" password="true" value="{{passwordForm.newPassword}}"
+            bindinput="onNewPwdInput" placeholder="不少于6位" />
+        </view>
+        <view class="edit-row">
+          <text class="edit-label">确认密码</text>
+          <input class="edit-input" password="true" value="{{passwordForm.confirmPassword}}"
+            bindinput="onConfirmPwdInput" placeholder="再次输入新密码" />
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="onClosePasswordModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="onChangePassword">
+          {{changingPwd ? '提交中...' : '确定'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置密码弹窗（微信用户首次设置） -->
+  <view class="modal-mask" wx:if="{{showSetPwdModal}}" bindtap="onCloseSetPwdModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">设置登录密码</view>
+      <view class="modal-content">
+        <view class="edit-row pwd-account-hint">
+          <text class="pwd-hint-label">您的登录账号：</text>
+          <text class="pwd-hint-value">{{userInfo.username}}</text>
+        </view>
+        <view class="edit-row">
+          <text class="edit-label">新密码</text>
+          <input class="edit-input" password="true" value="{{setPwdForm.newPassword}}"
+            bindinput="onSetPwdInput" placeholder="不少于6位" />
+        </view>
+        <view class="edit-row">
+          <text class="edit-label">确认密码</text>
+          <input class="edit-input" password="true" value="{{setPwdForm.confirmPassword}}"
+            bindinput="onSetPwdConfirmInput" placeholder="再次输入新密码" />
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="onCloseSetPwdModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="onSetPassword">
+          {{settingPwd ? '提交中...' : '确定设置'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

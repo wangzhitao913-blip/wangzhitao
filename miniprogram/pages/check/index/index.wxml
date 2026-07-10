@@ -1,0 +1,105 @@
+<!-- 盘点任务页 -->
+<view class="page-container">
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">盘点任务</view>
+    <view class="nav-action" bindtap="showCreateModal">+ 新建</view>
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'active' ? 'active' : ''}}" bindtap="switchTab" data-tab="active">
+      进行中
+      <view class="tab-line" wx:if="{{activeTab === 'active'}}"></view>
+    </view>
+    <view class="tab-item {{activeTab === 'done' ? 'active' : ''}}" bindtap="switchTab" data-tab="done">
+      已归档
+      <view class="tab-line" wx:if="{{activeTab === 'done'}}"></view>
+    </view>
+  </view>
+
+  <!-- 进行中 -->
+  <view wx:if="{{activeTab === 'active'}}">
+    <view wx:if="{{loading}}" style="padding:24rpx">
+      <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="task-list" wx:if="{{!loading}}">
+      <view class="task-card" wx:for="{{activeTasks}}" wx:key="id" bindtap="openTask" data-id="{{item.id}}">
+        <view class="tc-header">
+          <view class="tc-no">{{item.task_no}}</view>
+          <view class="tag tag-orange">进行中</view>
+        </view>
+        <view class="tc-meta">
+          <text>{{item.scope}}</text>
+          <text class="tc-time">{{item.created_at}}</text>
+        </view>
+        <view class="tc-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item._percent}}%"></view>
+          </view>
+          <text class="progress-text">{{item._checkedCount}}/{{item.total_items}} SKU</text>
+        </view>
+      </view>
+
+      <view wx:if="{{activeTasks.length === 0}}" class="empty-state">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无进行中的盘点单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已归档 -->
+  <view wx:if="{{activeTab === 'done'}}">
+    <view wx:if="{{loading}}" style="padding:24rpx">
+      <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="task-list" wx:if="{{!loading}}">
+      <view class="task-card done-card" wx:for="{{doneTasks}}" wx:key="id" bindtap="openTask" data-id="{{item.id}}">
+        <view class="tc-header">
+          <view class="tc-no">{{item.task_no}}</view>
+          <view class="tag tag-green">已完成</view>
+        </view>
+        <view class="tc-meta">
+          <text>{{item.scope}} · {{item.total_items}}项</text>
+          <text class="tc-time">{{item.created_at}}</text>
+        </view>
+        <!-- 盈亏汇总 -->
+        <view class="tc-diff" wx:if="{{item._diffCount > 0}}">
+          <text class="diff-label">差异: </text>
+          <text class="diff-plus" wx:if="{{item._gainCount > 0}}">+{{item._gainCount}}</text>
+          <text class="diff-sep" wx:if="{{item._gainCount > 0 && item._lossCount > 0}}"> / </text>
+          <text class="diff-minus" wx:if="{{item._lossCount > 0}}">-{{item._lossCount}}</text>
+        </view>
+        <view class="tc-ok" wx:if="{{item._diffCount === 0}}">
+          <text class="ok-text">✓ 账实相符</text>
+        </view>
+      </view>
+
+      <view wx:if="{{doneTasks.length === 0}}" class="empty-state">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无已完成的盘点单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新建盘点弹窗 -->
+  <view class="modal-mask" wx:if="{{showCreateModal}}" bindtap="hideCreateModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">新建盘点单</view>
+      <view class="modal-content" style="text-align:left;padding:0 32rpx 24rpx">
+        <view class="form-item mb20">
+          <view class="form-label">盘点范围</view>
+          <picker mode="selector" range="{{scopeOptions}}" bindchange="onScopeChange" value="{{scopeIndex}}">
+            <view class="form-picker">{{scopeOptions[scopeIndex]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="hideCreateModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="createTask">确认创建</button>
+      </view>
+    </view>
+  </view>
+</view>

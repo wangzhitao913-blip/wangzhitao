@@ -1,0 +1,52 @@
+<!-- 缺货预警页 -->
+<view class="page-container">
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">缺货预警</view>
+  </view>
+
+  <!-- 汇总卡片 -->
+  <view class="alert-summary" wx:if="{{list.length > 0}}">
+    <view class="as-icon">⚠️</view>
+    <view class="as-info">
+      <view class="as-count">{{list.length}}</view>
+      <view class="as-text">个SKU库存不足</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}">
+    <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this" style="margin:24rpx"></view>
+  </view>
+
+  <!-- 预警列表 -->
+  <view class="alert-list" wx:if="{{!loading}}">
+    <view class="alert-card" wx:for="{{list}}" wx:key="id">
+      <view class="ac-top">
+        <view class="ac-thumb ac-thumb-placeholder">{{item.image ? '' : '👕'}}</view>
+        <image wx:if="{{item.image}}" class="ac-thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="ac-info">
+          <view class="ac-code">{{item.product_code}}</view>
+          <view class="ac-name">{{item.product_name}}</view>
+        </view>
+        <view class="ac-spec">
+          <text class="ac-color">{{item.color}}</text>
+          <text class="ac-sep">-</text>
+          <text class="ac-size">{{item.size}}</text>
+        </view>
+      </view>
+      <view class="ac-bottom">
+        <view class="ac-stock">
+          <text class="ac-stock-num {{item.stock_quantity === 0 ? 'zero' : ''}}">{{item.stock_quantity}}</text>
+          <text class="ac-stock-label">件</text>
+        </view>
+        <button class="btn-primary btn-sm" bindtap="goInbound" data-code="{{item.product_code}}" data-id="{{item.product_id}}">去入库</button>
+      </view>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" class="empty-state">
+      <text class="empty-icon">✅</text>
+      <text class="empty-text">所有商品库存充足</text>
+    </view>
+  </view>
+</view>

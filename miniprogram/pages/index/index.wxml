@@ -1,0 +1,153 @@
+<!-- 首页 - 若希服装管理系统 -->
+<view class="home-container">
+  <!-- 渐变导航栏 -->
+  <view class="home-nav">
+    <view class="nav-left">
+      <view class="nav-logo">
+        <view style="width:48rpx;height:48rpx;border:5rpx solid rgba(255,255,255,0.8);border-radius:50%;position:relative">
+          <view style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22rpx;height:14rpx;background:rgba(255,255,255,0.8);border-radius:3rpx"></view>
+        </view>
+      </view>
+      <view class="nav-text">
+        <view class="nav-warehouse">服装仓库管理</view>
+        <view class="nav-subtitle">{{currentTime}} · {{userInfo.nickname || '用户'}}</view>
+      </view>
+    </view>
+    <view style="display:flex;align-items:center;gap:16rpx">
+      <view class="nav-stats" wx:if="{{!loading}}">
+        <view class="nav-stat-item">
+          <text class="nav-stat-num">{{lowStockCount}}</text>
+          <text class="nav-stat-label">预警</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 九宫格菜单 - 2列3行 -->
+  <view class="grid-menu">
+    <view class="grid-item" bindtap="navigate" data-url="/pages/stock/in/in">
+      <view class="grid-icon-bg icon-inbound">
+        <view class="grid-icon-box"></view>
+      </view>
+      <text class="grid-label">采购入库</text>
+    </view>
+
+    <view class="grid-item" bindtap="navigate" data-url="/pages/stock/out/out">
+      <view class="grid-icon-bg icon-outbound">
+        <view class="grid-icon-arrow" style="transform:rotate(225deg)"></view>
+      </view>
+      <text class="grid-label">销售出库</text>
+    </view>
+
+    <view class="grid-item" bindtap="navigate" data-url="/pages/stock/query/query">
+      <view class="grid-icon-bg icon-query">
+        <view class="grid-icon-list"></view>
+      </view>
+      <text class="grid-label">库存查询</text>
+    </view>
+
+    <view class="grid-item" bindtap="navigate" data-url="/pages/product/add/add">
+      <view class="grid-icon-bg icon-product">
+        <view class="grid-icon-plus"></view>
+      </view>
+      <text class="grid-label">新增商品</text>
+    </view>
+
+    <view class="grid-item" bindtap="navigate" data-url="/pages/check/index/index">
+      <view class="grid-icon-bg icon-check">
+        <view class="grid-icon-list"></view>
+      </view>
+      <text class="grid-label">盘点任务</text>
+    </view>
+
+    <view class="grid-item" bindtap="navigate" data-url="/pages/alert/index/index">
+      <view class="grid-icon-bg icon-alert {{lowStockCount > 0 ? 'has-badge' : ''}}">
+        <view class="grid-icon-warn"></view>
+        <view class="alert-badge" wx:if="{{lowStockCount > 0}}">{{lowStockCount > 99 ? '99+' : lowStockCount}}</view>
+      </view>
+      <text class="grid-label">缺货预警</text>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="overview-section">
+    <view class="overview-header">
+      <text class="overview-title">今日概览</text>
+      <text class="overview-date">实时数据</text>
+    </view>
+    <view class="overview-row">
+      <view class="overview-item">
+        <view class="ov-icon-wrap ov-in">
+          <text class="ov-icon-symbol">↓</text>
+        </view>
+        <view class="ov-num in">{{todayInCount}}</view>
+        <view class="ov-label">入库次数</view>
+      </view>
+      <view class="overview-divider"></view>
+      <view class="overview-item">
+        <view class="ov-icon-wrap ov-out">
+          <text class="ov-icon-symbol">↑</text>
+        </view>
+        <view class="ov-num out">{{todayOutCount}}</view>
+        <view class="ov-label">出库次数</view>
+      </view>
+      <view class="overview-divider"></view>
+      <view class="overview-item">
+        <view class="ov-icon-wrap ov-sku">
+          <text class="ov-icon-symbol">#</text>
+        </view>
+        <view class="ov-num total">{{totalSkus}}</view>
+        <view class="ov-label">SKU 总数</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近操作 -->
+  <view class="recent-section">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <text class="section-dot"></text>
+        <text class="section-title">最近操作</text>
+      </view>
+      <text class="section-more" wx:if="{{recentLogs.length > 0}}">共 {{totalLogs}} 条记录</text>
+    </view>
+
+    <!-- 加载骨架屏 -->
+    <view class="recent-skeleton" wx:if="{{loading}}">
+      <view class="sk-item" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="sk-left">
+          <view class="skeleton skeleton-line" style="width:120rpx"></view>
+          <view class="skeleton skeleton-line" style="width:280rpx;margin-left:16rpx"></view>
+        </view>
+        <view class="sk-right">
+          <view class="skeleton skeleton-line" style="width:80rpx"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日志列表 -->
+    <view class="recent-card" wx:if="{{!loading}}">
+      <view wx:if="{{recentLogs.length === 0}}" class="empty-state" style="padding:60rpx 0">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无操作记录</text>
+        <text class="empty-hint">开始出入库后，记录将在此显示</text>
+      </view>
+
+      <view class="log-item" wx:for="{{recentLogs}}" wx:key="id">
+        <view class="log-left">
+          <view class="log-type-badge {{item.type === '入库' ? 'badge-in' : item.type === '出库' ? 'badge-out' : 'badge-check'}}">
+            <text class="badge-text">{{item.type === '入库' ? '入' : item.type === '出库' ? '出' : '盘'}}</text>
+          </view>
+          <view class="log-info">
+            <text class="log-product">{{item.product_code}} {{item.product_name || ''}}</text>
+            <text class="log-spec">{{item.color}} · {{item.size}} · {{item.remark || ''}}</text>
+          </view>
+        </view>
+        <view class="log-right">
+          <text class="log-qty {{item.change_quantity > 0 ? 'qty-in' : 'qty-out'}}">{{item.change_quantity > 0 ? '+' : ''}}{{item.change_quantity}}</text>
+          <text class="log-time">{{item.created_at ? item.created_at.slice(11,16) : ''}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+.page-container { padding-bottom: 40rpx; min-height: 100vh; background: var(--bg); }
+.search-bar { position: relative; }
+.search-clear {
+  width: 40rpx; height: 40rpx; line-height: 40rpx;
+  text-align: center; font-size: var(--text-sm); color: var(--text-hint);
+}
+
+/* ===== 库存卡片 ===== */
+.stock-list { padding: 0 var(--space-md); }
+.stock-card {
+  background: var(--card-bg); border-radius: var(--radius-md);
+  margin-bottom: 16rpx; box-shadow: var(--shadow-card);
+  overflow: hidden; position: relative;
+}
+.stock-card.card-warning { border: 2rpx solid var(--danger); }
+
+.card-main { display: flex; align-items: center; padding: var(--space-md); position: relative; }
+.card-thumb {
+  width: 100rpx; height: 100rpx; border-radius: var(--radius-md);
+  background: var(--input-bg); flex-shrink: 0;
+}
+.card-thumb-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48rpx; background: var(--input-bg); border-radius: var(--radius-md);
+  width: 100rpx; height: 100rpx; flex-shrink: 0;
+}
+.card-center { flex: 1; margin: 0 20rpx; overflow: hidden; }
+.card-code { font-size: 30rpx; font-weight: 700; color: var(--primary); }
+.card-name {
+  font-size: 26rpx; color: var(--text-secondary);
+  margin-top: 4rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-position { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; }
+.card-right { text-align: center; margin-left: 12rpx; }
+.card-total { font-size: 40rpx; font-weight: 700; color: var(--text); display: block; }
+.card-total-label { font-size: 20rpx; color: var(--text-hint); }
+.card-arrow {
+  font-size: 20rpx; color: var(--text-hint); margin-top: 4rpx;
+  transition: transform 0.25s;
+}
+.card-arrow.expanded { transform: rotate(180deg); }
+
+.low-dot {
+  position: absolute; top: 20rpx; right: 20rpx;
+  width: 16rpx; height: 16rpx;
+  border-radius: 50%; background: var(--danger);
+  animation: pulse-red 2s infinite;
+}
+
+/* ===== SKU 矩阵表格 ===== */
+.sku-matrix {
+  border-top: 1rpx solid var(--border);
+  padding: 16rpx 20rpx 20rpx;
+}
+.matrix-row { display: flex; align-items: stretch; }
+.matrix-row:not(:last-child) { border-bottom: 1rpx solid var(--border); }
+.matrix-cell {
+  flex: 1; text-align: center; padding: 14rpx 6rpx;
+  font-size: 24rpx; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 64rpx;
+}
+.matrix-header .matrix-cell {
+  font-size: 22rpx; font-weight: 700; color: var(--text-secondary);
+  background: var(--input-bg); border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.matrix-color-hd { flex: 1.3; }
+.matrix-color-label {
+  flex: 1.3; font-weight: 600; color: var(--primary); font-size: 24rpx;
+  justify-content: flex-start; padding-left: 12rpx;
+}
+.cell-low {
+  background: var(--danger-light);
+  border-radius: 4rpx;
+}
+.text-low { color: var(--danger); font-weight: 700; }
+.matrix-actions {
+  display: flex; justify-content: flex-end; padding: 16rpx 0 4rpx;
+  border-top: 1rpx solid var(--border); margin-top: 8rpx;
+}
