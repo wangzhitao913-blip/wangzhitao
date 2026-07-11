@@ -1,0 +1,31 @@
+﻿Spring Boot基础知识
+
+Spring Boot是由Pivotal团队提供的全新框架，其设计目的是用来简化新Spring应用的初始搭建以及开发过程。
+
+自动配置原理：
+Spring Boot的自动配置通过@EnableAutoConfiguration注解实现。它会根据classpath中的jar包依赖，自动配置Spring应用。核心是通过AutoConfigurationImportSelector类加载META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports文件中列出的自动配置类。每个自动配置类使用@Conditional注解条件判断是否生效。
+
+核心注解：
+- @SpringBootApplication: 组合了@SpringBootConfiguration、@EnableAutoConfiguration、@ComponentScan
+- @RestController: 组合了@Controller和@ResponseBody
+- @RequestMapping: 映射HTTP请求到处理方法
+
+REST API设计规范：
+- 使用标准HTTP方法: GET(查询)、POST(创建)、PUT(更新)、DELETE(删除)
+- URL使用名词复数形式: /api/users、/api/orders
+- 使用HTTP状态码表示结果: 200(成功)、201(已创建)、400(请求错误)、404(未找到)、500(服务器错误)
+- 统一返回格式: {"code": 200, "message": "success", "data": {...}}
+
+依赖注入：
+Spring IoC容器管理Bean的生命周期和依赖关系。推荐使用构造器注入而非字段注入，因为构造器注入使依赖不可变，便于单元测试。
+
+Spring Boot启动流程：
+1. 创建SpringApplication实例
+2. 加载META-INF/spring.factories中的ApplicationContextInitializer
+3. 加载ApplicationListener
+4. 创建ApplicationContext
+5. 准备Environment
+6. 执行ApplicationContextInitializer
+7. 加载BeanDefinition
+8. 刷新ApplicationContext
+9. 执行CommandLineRunner和ApplicationRunner

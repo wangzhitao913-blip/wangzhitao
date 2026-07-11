@@ -1,0 +1,41 @@
+﻿RESTful API设计
+
+REST(Representational State Transfer)是一种软件架构风格。
+
+设计原则：
+1. 客户端-服务器分离：前后端独立开发
+2. 无状态：每个请求包含所有必要信息
+3. 可缓存：响应可被缓存以提高性能
+4. 统一接口：标准化的API设计
+5. 分层系统：支持中间层代理
+
+API版本管理：
+- URL路径版本: /api/v1/users
+- 请求头版本: Accept: application/vnd.company.v1+json
+- 参数版本: /api/users?version=1
+
+请求参数校验：
+使用Jakarta Validation注解：
+- @NotNull: 不为null
+- @NotEmpty: 不为空字符串
+- @NotBlank: 不为空白
+- @Size(min=, max=): 长度限制
+- @Min/@Max: 数值范围
+- @Email: 邮箱格式
+- @Pattern: 正则匹配
+
+统一异常处理：
+使用@ControllerAdvice + @ExceptionHandler：
+- 定义全局异常处理类
+- 返回统一的错误响应格式
+- 区分业务异常和系统异常
+- 记录异常日志
+
+Spring Boot API开发最佳实践：
+1. 使用DTO对象分离实体和展示层
+2. 使用MapStruct或BeanUtils进行对象转换
+3. 使用Swagger/OpenAPI生成API文档
+4. 配置CORS跨域支持
+5. 实现请求限流和防护
+6. 添加健康检查端点(/actuator/health)
+7. 使用AOP实现统一的日志记录

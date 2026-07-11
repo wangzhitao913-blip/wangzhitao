@@ -1,0 +1,29 @@
+# Gradle — keep wrapper but drop build output
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Workbuddy
+.workbuddy/
+
+# Backup files
+*.bak
+
+# Claude
+.claude/

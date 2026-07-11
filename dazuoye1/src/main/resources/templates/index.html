@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f1117">
+    <title>AI 学习助手 · 全能型智能学习伙伴</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body data-theme="dark">
+    <div class="app">
+        <!-- ============ 侧边栏 ============ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <div class="logo-text">
+                        <span class="logo-title">AI 学习助手</span>
+                        <span class="logo-sub">全能型智能学习伙伴</span>
+                    </div>
+                </div>
+                <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="收起侧栏">‹</button>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <span>✚</span> 新建对话
+            </button>
+
+            <!-- 历史对话 -->
+            <div class="nav-section nav-section-history">
+                <div class="nav-section-title">历史对话</div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">暂无历史对话</div>
+                </div>
+            </div>
+
+            <!-- 学习模式 -->
+            <div class="nav-section">
+                <div class="nav-section-title">学习模式</div>
+                <ul class="mode-list">
+                    <li class="mode-item active" data-mode="qa">
+                        <span class="mode-icon">💬</span>
+                        <span class="mode-label">智能问答</span>
+                    </li>
+                    <li class="mode-item" data-mode="learn">
+                        <span class="mode-icon">📚</span>
+                        <span class="mode-label">知识学习</span>
+                    </li>
+                    <li class="mode-item" data-mode="code">
+                        <span class="mode-icon">🔍</span>
+                        <span class="mode-label">代码分析</span>
+                    </li>
+                    <li class="mode-item" data-mode="practice">
+                        <span class="mode-icon">✍️</span>
+                        <span class="mode-label">练习巩固</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 知识主题 -->
+            <div class="nav-section">
+                <div class="nav-section-title">知识主题</div>
+                <ul class="topic-list">
+                    <li class="topic-item" data-question="请讲解动态规划的原理，并用经典例题（背包问题/最长公共子序列）说明如何识别 DP 问题和推导状态转移方程">
+                        <span class="topic-dot"></span>算法 · 动态规划
+                    </li>
+                    <li class="topic-item" data-question="请系统讲解二叉树的各种遍历方式（前序/中序/后序/层序），并给出递归和迭代两种实现">
+                        <span class="topic-dot"></span>数据结构 · 二叉树
+                    </li>
+                    <li class="topic-item" data-question="请讲解线性代数中特征值和特征向量的几何意义与计算方法，并说明在 PCA 降维中的应用">
+                        <span class="topic-dot"></span>数学 · 线性代数
+                    </li>
+                    <li class="topic-item" data-question="请讲解 RESTful API 的设计原则，包括资源建模、HTTP 方法语义、状态码和版本管理">
+                        <span class="topic-dot"></span>后端 · API 设计
+                    </li>
+                    <li class="topic-item" data-question="请讲解 Transformer 架构的原理，包括自注意力机制、位置编码和多头注意力的作用">
+                        <span class="topic-dot"></span>AI · Transformer
+                    </li>
+                    <li class="topic-item" data-question="请讲解设计一个短链系统（如 TinyURL）的完整思路，包括数据库设计、编码方案和高可用考虑">
+                        <span class="topic-dot"></span>系统设计
+                    </li>
+                    <li class="topic-item" data-question="请讲解 Python 装饰器的原理和用法，给出带参数装饰器和类装饰器的示例">
+                        <span class="topic-dot"></span>Python 进阶
+                    </li>
+                    <li class="topic-item" data-question="请讲解 SQL 索引的原理（B+树），什么时候该建索引，什么时候索引会失效">
+                        <span class="topic-dot"></span>数据库优化
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 工具 -->
+            <div class="nav-section">
+                <div class="nav-section-title">内置工具</div>
+                <div class="tool-chips">
+                    <div class="tool-chip" title="多语言代码静态分析">
+                        <span>🔍</span> code_analyzer
+                    </div>
+                    <div class="tool-chip" title="学习资源与路径查询">
+                        <span>📖</span> study_guide
+                    </div>
+                    <div class="tool-chip" title="数学表达式计算">
+                        <span>🧮</span> calculator
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部操作 -->
+            <div class="sidebar-footer">
+                <button class="footer-btn" id="exportBtn" title="导出当前对话">
+                    <span>⤓</span> 导出对话
+                </button>
+                <button class="footer-btn" id="themeBtn" title="切换主题">
+                    <span id="themeIcon">☀️</span> <span id="themeLabel">浅色</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 移动端遮罩层 -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ============ 主区域 ============ -->
+        <main class="main" id="main">
+            <!-- 顶栏 -->
+            <header class="topbar">
+                <button class="icon-btn menu-btn" id="menuBtn" title="展开侧栏">☰</button>
+                <div class="topbar-title">
+                    <span class="topbar-mode" id="topbarMode">智能问答</span>
+                    <span class="topbar-sep">·</span>
+                    <span class="topbar-course">全能型学习伙伴</span>
+                </div>
+                <div class="topbar-status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">就绪</span>
+                </div>
+            </header>
+
+            <!-- 聊天区 -->
+            <section class="chat" id="chatMessages">
+                <!-- 欢迎屏 -->
+                <div class="welcome" id="welcomeScreen">
+                    <div class="welcome-hero">
+                        <div class="welcome-emoji">🎓</div>
+                        <h1>AI 学习助手</h1>
+                        <p>你的全能型智能学习伙伴 —— 编程开发、数学、算法、系统设计、AI/ML，知识讲解、代码分析、学习规划，一站式搞定。</p>
+                    </div>
+
+                    <div class="quick-cards" id="quickCards">
+                        <div class="quick-card" data-question="请讲解动态规划的原理，并用经典例题（背包问题）说明如何识别 DP 问题和推导状态转移方程">
+                            <div class="quick-card-icon">🧩</div>
+                            <div class="quick-card-title">动态规划入门</div>
+                            <div class="quick-card-desc">从背包问题理解 DP 状态转移</div>
+                        </div>
+                        <div class="quick-card" data-question="请分析这段 Python 代码的问题：def add_item(item, lst=[]): lst.append(item); return lst">
+                            <div class="quick-card-icon">🔍</div>
+                            <div class="quick-card-title">Python 代码分析</div>
+                            <div class="quick-card-desc">检测可变默认参数陷阱</div>
+                        </div>
+                        <div class="quick-card" data-question="请讲解 Transformer 架构的原理，包括自注意力机制、位置编码和多头注意力的作用">
+                            <div class="quick-card-icon">🤖</div>
+                            <div class="quick-card-title">Transformer 原理</div>
+                            <div class="quick-card-desc">自注意力机制与位置编码详解</div>
+                        </div>
+                        <div class="quick-card" data-question="请帮我制定一份 3 个月的 Python Web 开发学习计划，我是零基础">
+                            <div class="quick-card-icon">📋</div>
+                            <div class="quick-card-title">定制学习计划</div>
+                            <div class="quick-card-desc">个性化学习路径规划</div>
+                        </div>
+                        <div class="quick-card" data-question="计算 (3 + 4)^2 * 2 - sqrt(16) 的结果">
+                            <div class="quick-card-icon">🧮</div>
+                            <div class="quick-card-title">数学表达式计算</div>
+                            <div class="quick-card-desc">支持括号、函数、幂运算</div>
+                        </div>
+                        <div class="quick-card" data-question="请讲解设计一个短链系统（如 TinyURL）的完整思路，包括数据库设计、编码方案和高可用考虑">
+                            <div class="quick-card-icon">🏗️</div>
+                            <div class="quick-card-title">系统设计实战</div>
+                            <div class="quick-card-desc">从零设计短链服务</div>
+                        </div>
+                    </div>
+
+                    <div class="welcome-tip">
+                        💡 提示：你可以直接输入问题，或点击上方卡片和左侧主题快速开始。按 <kbd>Enter</kbd> 发送，<kbd>Shift</kbd>+<kbd>Enter</kbd> 换行。
+                    </div>
+                </div>
+            </section>
+
+            <!-- 输入区 -->
+            <footer class="composer">
+                <div class="composer-box">
+                    <div class="image-preview" id="imagePreview" style="display:none;">
+                        <img id="previewImg" src="" alt="预览">
+                        <button class="image-preview-remove" id="removeImageBtn" title="移除图片">✕</button>
+                    </div>
+                    <textarea id="userInput" placeholder="输入你的问题，开始学习之旅…" rows="1"></textarea>
+                    <div class="composer-actions">
+                        <div class="composer-hint">
+                            <span class="hint-mode" id="hintMode">智能问答模式</span>
+                            <span class="hint-counter" id="charCounter">0</span>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*" style="display:none;">
+                        <button id="uploadBtn" class="btn btn-ghost" title="上传图片识别">
+                            <span>📷</span>
+                        </button>
+                        <button id="clearBtn" class="btn btn-ghost" title="清除当前会话">
+                            <span>🗑</span> <span class="btn-text">清除</span>
+                        </button>
+                        <button id="sendBtn" class="btn btn-primary" title="发送 (Enter)">
+                            <span class="send-label">发送</span>
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/js/chat.js"></script>
+</body>
+</html>

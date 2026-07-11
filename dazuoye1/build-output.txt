@@ -1,0 +1,27 @@
+﻿> Task :generateJava UP-TO-DATE
+
+> Task :compileJava FAILED
+.\gradlew : Error: Could not find or load main class worker.org.gradle.process.internal.worker.GradleWorkerMain
+At line:2 char:117
++ ... \dazuoye\dazuoye1; .\gradlew compileJava --console=plain 2>&1 | Out-F ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Could no...radleWorkerMain:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Caused by: java.lang.ClassNotFoundException: worker.org.gradle.process.internal.worker.GradleWorkerMain
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Failed to run Gradle Worker Daemon
+   > Process 'Gradle Worker Daemon 2' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+2 actionable tasks: 1 executed, 1 up-to-date

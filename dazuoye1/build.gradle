@@ -1,0 +1,52 @@
+plugins {
+    id "java"
+    id "org.springframework.boot" version "3.4.7"
+    id "io.spring.dependency-management" version "1.1.7"
+    id "org.graalvm.buildtools.native" version "0.11.5"
+}
+
+group = "com.example"
+version = "0.0.1-SNAPSHOT"
+description = "dazuoye1"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(22)
+    }
+}
+
+repositories {
+    maven { url 'https://maven.aliyun.com/repository/public' }
+    maven { url 'https://maven.aliyun.com/repository/spring' }
+    mavenCentral()
+}
+
+ext {
+    set("springModulithVersion", "1.3.4")
+}
+
+dependencies {
+    implementation "org.springframework.modulith:spring-modulith-starter-core"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+    compileOnly "org.projectlombok:lombok"
+    developmentOnly "org.springframework.boot:spring-boot-devtools"
+    annotationProcessor "org.projectlombok:lombok"
+    annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.springframework.modulith:spring-modulith-starter-test"
+    testCompileOnly "org.projectlombok:lombok"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    testAnnotationProcessor "org.projectlombok:lombok"
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+    }
+}
+
+tasks.named("test") {
+    useJUnitPlatform()
+}
